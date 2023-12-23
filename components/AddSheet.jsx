@@ -13,6 +13,7 @@ import Icon from 'react-native-vector-icons/AntDesign';
 import Category from './Category';
 import {data} from '../utility/data';
 import {transactionInstance} from '../utility/axios';
+import {useSelector} from 'react-redux';
 
 const AddSheet = ({
   isVisible,
@@ -21,16 +22,8 @@ const AddSheet = ({
   setTransaction,
   isEdit,
 }) => {
-  // const [transaction, setTransaction] = useState({
-  //   category: '',
-  //   icon: 'tagso',
-  //   color: 'orange',
-  //   amount: 0,
-  //   reason: '',
-  //   date: '',
-  // });
-
   const [showCategory, setShowCategory] = useState(false);
+  const data = useSelector(state => state.user.value);
 
   const addTransaction = () => {
     transactionInstance
@@ -45,7 +38,7 @@ const AddSheet = ({
           amount: 0,
           reason: '',
           date: '',
-          username: 'dhanush',
+          username: data.username,
         });
       })
       .catch(err => Alert.alert(err.message));
@@ -77,7 +70,7 @@ const AddSheet = ({
                     amount: 0,
                     reason: '',
                     date: '',
-                    username: 'dhanush',
+                    username: data.username,
                   });
                 }}
               />

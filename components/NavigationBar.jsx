@@ -8,30 +8,9 @@ import {
   View,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Entypo';
+import {menu} from '../utility/data';
 const NavigationBar = () => {
   const [isActive, setIsActive] = useState('Timeline');
-  const menu = [
-    {
-      title: 'Timeline',
-      icon: 'list',
-    },
-    {
-      title: 'Wallet',
-      icon: 'briefcase',
-    },
-    {
-      title: 'Budgets',
-      icon: 'drive',
-    },
-    {
-      title: 'Activity',
-      icon: 'lastfm',
-    },
-    {
-      title: 'More',
-      icon: 'menu',
-    },
-  ];
 
   return (
     <View style={styles.bar}>

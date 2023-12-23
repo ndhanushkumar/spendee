@@ -12,8 +12,11 @@ import {
   View,
 } from 'react-native';
 import {userServiceInstance} from '../utility/axios';
+import {updateUser} from '../redux/user/userSlice';
+import {useDispatch} from 'react-redux';
 
 function SignUp({navigation}) {
+  const dispatch = useDispatch();
   const handleSignUp = () => {
     userServiceInstance
       .post('/register', {
@@ -22,6 +25,7 @@ function SignUp({navigation}) {
       })
       .then(res => {
         console.log(res.data);
+        dispatch(updateUser({username: username, password: password}));
         navigation.navigate('Home');
       })
       .catch(err => {

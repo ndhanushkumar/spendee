@@ -15,10 +15,13 @@ import {
 import {Colors} from 'react-native/Libraries/NewAppScreen';
 import {userServiceInstance} from '../utility/axios';
 import {data} from '../utility/data';
+import {useDispatch, useSelector} from 'react-redux';
+import {updateUser} from '../redux/user/userSlice';
 
 function Login({navigation}) {
   const [username, setUserName] = useState('');
   const [password, setPassword] = useState('');
+  const dispatch = useDispatch();
 
   const handleLogin = () => {
     userServiceInstance
@@ -27,8 +30,8 @@ function Login({navigation}) {
         password: password,
       })
       .then(res => {
-        console.log(res.data);
         navigation.navigate('Home');
+        dispatch(updateUser({username: username, password: password}));
       })
       .catch(err => {
         Alert.alert('Incorrect Username or Password');

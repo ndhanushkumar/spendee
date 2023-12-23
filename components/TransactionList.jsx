@@ -4,8 +4,9 @@ import {Alert, FlatList, View} from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
 import {Text} from '@rneui/themed';
 import Transaction from './Transaction';
-import {data} from '../utility/data';
 import {transactionInstance} from '../utility/axios';
+import {useSelector} from 'react-redux';
+import {formatData} from '../utility/util';
 
 const TransactionList = ({
   isVisible,
@@ -16,38 +17,17 @@ const TransactionList = ({
   isRefresh,
 }) => {
   const [transactions, setTransactions] = useState([]);
+  const data = useSelector(state => state.user.value);
   useEffect(() => {
     transactionInstance
-      .get('/get/dhanush')
+      .get(`/get/${data.username}`)
       .then(data => {
         setTransactions(data.data);
       })
       .catch(err => Alert.alert(err.message));
   }, [isVisible, isRefresh]);
 
-  const groupedData = transactions.reduce((result, obj) => {
-    const key = obj.date;
-    if (!result[key]) {
-      result[key] = [];
-    }
-    result[key].push(obj);
-    return result;
-  }, {});
-
-  // Convert the grouped data into an array (if needed)
-  const groupedArray = Object.entries(groupedData).map(([date, values]) => ({
-    date,
-    values,
-  }));
-  const groupedArray_data = groupedArray.map(g => {
-    const total = g.values.reduce(
-      (accumulator, currentValue) => accumulator + Number(currentValue.amount),
-      0,
-    );
-    g.total = total;
-
-    return g;
-  });
+  const groupedArray_data = formatData(transactions);
 
   return (
     <View>

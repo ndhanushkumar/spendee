@@ -6,10 +6,12 @@ import AddButton from '../components/AddButton';
 import NewTransaction from './NewTransaction';
 import {useState} from 'react';
 import TransactionList from '../components/TransactionList';
+import {useSelector} from 'react-redux';
 
 const Home = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isRefresh, setIsRefresh] = useState('');
+  const data = useSelector(state => state.user.value);
   const [transaction, setTransaction] = useState({
     id: null,
     category: '',
@@ -18,7 +20,7 @@ const Home = () => {
     amount: 0,
     reason: '',
     date: '',
-    username: 'dhanush',
+    username: data.username,
   });
   const [isEdit, setIsEdit] = useState(false);
 

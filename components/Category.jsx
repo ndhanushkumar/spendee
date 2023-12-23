@@ -3,34 +3,13 @@ import React from 'react';
 import {TouchableOpacity, View} from 'react-native';
 
 import Icon from 'react-native-vector-icons/AntDesign';
+import {categories} from '../utility/data';
 const Category = ({
   showCategory,
   setShowCategory,
   transaction,
   setTransaction,
 }) => {
-  const categories = [
-    {
-      name: 'Food',
-      icon: 'rest',
-      color: 'orange',
-    },
-    {
-      name: 'Travel',
-      icon: 'rocket1',
-      color: '#f20aac',
-    },
-    {
-      name: 'Home',
-      icon: 'home',
-      color: 'brown',
-    },
-    {
-      name: 'Shopping',
-      icon: 'shoppingcart',
-      color: 'purple',
-    },
-  ];
   return (
     <View>
       <BottomSheet
