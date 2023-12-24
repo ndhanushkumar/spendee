@@ -36,6 +36,8 @@ function Login({navigation}) {
         setPassword('');
       })
       .catch(err => {
+        setUserName('');
+        setPassword('');
         Alert.alert('Incorrect Username or Password');
       });
   };

@@ -92,7 +92,7 @@ const Transaction = ({
           <Text style={{fontSize: 16, fontWeight: '600'}}>{t.category}</Text>
           <Text>{t.reason}</Text>
         </View>
-        <Text style={{flex: 0.5, fontSize: 16, fontWeight: '600'}}>
+        <Text style={{flex: 0.8, fontSize: 14, fontWeight: '600'}}>
           ₹ {t.amount}
         </Text>
       </View>

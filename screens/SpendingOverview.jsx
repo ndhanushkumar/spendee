@@ -12,29 +12,16 @@ import {SafeAreaView} from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/AntDesign';
 import {categories} from '../utility/data';
 import {Divider} from '@rneui/themed';
+import Chart from '../components/Chart';
 
 const SpendingOverview = () => {
   const transactions = useSelector(state => state.transaction.value);
-  const data = formatbarChartData(transactions);
+
   const pieData = formatpieChartData(transactions);
   return (
     <SafeAreaView style={{flex: 1, backgroundColor: 'white'}}>
-      <View style={{flex: 1, alignItems: 'center'}}>
-        <View>
-          <Text style={{fontWeight: 'bold'}}>Spending by Date</Text>
-        </View>
-        <BarChart
-          data={data}
-          barWidth={22}
-          noOfSections={4}
-          barBorderRadius={4}
-          stepHeight={30}
-          stepValue={50}
-          frontColor="orange"
-          yAxisThickness={0}
-          xAxisThickness={0}
-          isAnimated
-        />
+      <View>
+        <Chart />
       </View>
       <View style={{flex: 3, alignItems: 'center'}}>
         <Text style={{fontSize: 20, fontWeight: 'bold'}}> Categories</Text>

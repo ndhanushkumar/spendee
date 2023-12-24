@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useLayoutEffect, useState} from 'react';
 
 import {Alert, FlatList, View} from 'react-native';
 import {ScrollView} from 'react-native-gesture-handler';
@@ -17,15 +17,14 @@ const TransactionList = ({
   setIsRefresh,
   isRefresh,
 }) => {
-  // const [transactions, setTransactions] = useState([]);
   const data = useSelector(state => state.user.value);
   const transactions = useSelector(state => state.transaction.value);
   const dispatch = useDispatch();
+
   useEffect(() => {
     transactionInstance
       .get(`/get/${data.username}`)
       .then(data => {
-        // setTransactions(data.data);
         dispatch(updateTransaction(data.data));
       })
       .catch(err => Alert.alert(err.message));
@@ -61,7 +60,7 @@ const TransactionList = ({
                   fontWeight: '700',
                   color: '#788691',
                   margin: 4,
-                  flex: 0.5,
+                  flex: 0.8,
                 }}>
                 ₹ {t.total}
               </Text>

@@ -28,10 +28,9 @@ const AddSheet = ({
   const addTransaction = () => {
     transactionInstance
       .post('/new', transaction)
-      .then(data => {
+      .then(res => {
         setIsVisible(false);
         setTransaction({
-          id: null,
           category: '',
           icon: 'tagso',
           color: 'orange',

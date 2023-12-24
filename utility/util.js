@@ -1,4 +1,3 @@
-import {CALLBACK_TYPE} from 'react-native-gesture-handler/lib/typescript/handlers/gestures/gesture';
 import {categories} from './data';
 
 export const formatData = transactions => {
@@ -17,10 +16,15 @@ export const formatData = transactions => {
     values,
   }));
   const groupedArray_data = groupedArray.map(g => {
-    const total = g.values.reduce(
-      (accumulator, currentValue) => accumulator + Number(currentValue.amount),
-      0,
-    );
+    const total = g.values
+      .filter(
+        value => value.category !== 'Salary' && value.category !== 'Returns',
+      )
+      .reduce(
+        (accumulator, currentValue) =>
+          accumulator + Number(currentValue.amount),
+        0,
+      );
     g.total = total;
 
     return g;
@@ -45,29 +49,54 @@ export const formatbarChartData = transactions => {
 export const formatpieChartData = transactions => {
   piechartData = [];
 
-  transactions.map(transaction => {
-    const index = piechartData.findIndex(
-      obj => obj.text === transaction.category,
-    );
+  transactions
+    .filter(
+      value => value.category !== 'Salary' && value.category !== 'Returns',
+    )
+    .map(transaction => {
+      const index = piechartData.findIndex(
+        obj => obj.text === transaction.category,
+      );
 
-    if (index === -1) {
-      var color = filterCategory(transaction.category)[0].color;
-      piechartData.push({
-        text: transaction.category,
-        value: transaction.amount,
-        count: 1,
-        color: color,
-      });
-    } else {
-      piechartData[index].value =
-        piechartData[index].value + transaction.amount;
-      piechartData[index].count = piechartData[index].count + 1;
-    }
-  });
+      if (index === -1) {
+        var color = filterCategory(transaction.category)[0].color;
+        piechartData.push({
+          text: transaction.category,
+          value: transaction.amount,
+          count: 1,
+          color: color,
+        });
+      } else {
+        piechartData[index].value =
+          piechartData[index].value + transaction.amount;
+        piechartData[index].count = piechartData[index].count + 1;
+      }
+    });
 
   return piechartData;
 };
 
 export const filterCategory = name => {
   return categories.filter(category => category.name === name);
+};
+
+export const calculateRemaining = transactions => {
+  const spendings = transactions
+    .filter(
+      value => value.category !== 'Salary' && value.category !== 'Returns',
+    )
+    .reduce(
+      (accumulator, currentValue) => accumulator + Number(currentValue.amount),
+      0,
+    );
+
+  const earnings = transactions
+    .filter(
+      value => value.category === 'Salary' || value.category === 'Returns',
+    )
+    .reduce(
+      (accumulator, currentValue) => accumulator + Number(currentValue.amount),
+      0,
+    );
+  return earnings - spendings;
 };
