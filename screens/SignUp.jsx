@@ -24,9 +24,10 @@ function SignUp({navigation}) {
         password: password,
       })
       .then(res => {
-        console.log(res.data);
         dispatch(updateUser({username: username, password: password}));
         navigation.navigate('Home');
+        setUserName('');
+        setPassword('');
       })
       .catch(err => {
         Alert.alert('Failed ,Try after Sometime');

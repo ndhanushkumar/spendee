@@ -8,7 +8,6 @@ export const counterSlice = createSlice({
   reducers: {
     updateUser: (state, action) => {
       state.value = action.payload;
-      console.log(state.value);
     },
   },
 });

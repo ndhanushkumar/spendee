@@ -1,14 +1,14 @@
-import {SafeAreaView, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import NavigationBar from '../components/NavigationBar';
-import Transaction from '../components/Transaction';
-import {data} from '../utility/data';
 import AddButton from '../components/AddButton';
 import NewTransaction from './NewTransaction';
 import {useState} from 'react';
 import TransactionList from '../components/TransactionList';
 import {useSelector} from 'react-redux';
+import Chart from '../components/Chart';
+import Icon from 'react-native-vector-icons/AntDesign';
 
-const Home = () => {
+const Home = ({navigation}) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isRefresh, setIsRefresh] = useState('');
   const data = useSelector(state => state.user.value);
@@ -26,9 +26,24 @@ const Home = () => {
 
   return (
     <View style={{flexDirection: 'column', flex: 1}}>
-      <View style={{alignItems: 'center', marginTop: 10, flex: 0.56}}>
+      <View style={{alignItems: 'center', marginTop: 10, flex: 1}}>
         <Text style={{fontSize: 25, fontWeight: 'bold'}}>761.17</Text>
         <Text>All History Cash Flow</Text>
+      </View>
+      <View style={{flex: 2}}>
+        <Chart />
+        <View style={styles.overviewSection}>
+          <TouchableOpacity
+            style={styles.overviewbtn}
+            onPress={() => navigation.navigate('Overview')}>
+            <Icon name="sharealt" size={12} />
+            <Text
+              style={{fontSize: 12, marginHorizontal: 3, fontWeight: 'bold'}}>
+              Spending Overview
+            </Text>
+            <Icon name="right" />
+          </TouchableOpacity>
+        </View>
       </View>
       <View style={{flex: 3}}>
         <TransactionList
@@ -59,6 +74,18 @@ export default Home;
 
 const styles = StyleSheet.create({
   navBar: {
-    flex: 0.5,
+    flex: 1,
+  },
+  overviewSection: {
+    alignItems: 'center',
+  },
+  overviewbtn: {
+    backgroundColor: 'lightgray',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    top: 20,
+    borderRadius: 50,
+    padding: 5,
   },
 });

@@ -18,6 +18,7 @@ import Home from './screens/Home';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import {Provider} from 'react-redux';
 import store from './redux/store';
+import SpendingOverview from './screens/SpendingOverview';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -35,6 +36,7 @@ function App() {
             <Stack.Screen name="Home" component={Home} />
             <Stack.Screen name="Login" component={Login} />
             <Stack.Screen name="SignUp" component={SignUp} />
+            <Stack.Screen name="Overview" component={SpendingOverview} />
           </Stack.Navigator>
         </NavigationContainer>
       </GestureHandlerRootView>

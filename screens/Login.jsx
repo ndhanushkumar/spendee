@@ -32,6 +32,8 @@ function Login({navigation}) {
       .then(res => {
         navigation.navigate('Home');
         dispatch(updateUser({username: username, password: password}));
+        setUserName('');
+        setPassword('');
       })
       .catch(err => {
         Alert.alert('Incorrect Username or Password');

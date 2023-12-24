@@ -1,3 +1,6 @@
+import {CALLBACK_TYPE} from 'react-native-gesture-handler/lib/typescript/handlers/gestures/gesture';
+import {categories} from './data';
+
 export const formatData = transactions => {
   const groupedData = transactions.reduce((result, obj) => {
     const key = obj.date;
@@ -24,4 +27,47 @@ export const formatData = transactions => {
   });
 
   return groupedArray_data;
+};
+
+export const formatbarChartData = transactions => {
+  const barchartData = [];
+  formatData(transactions).map(transaction => {
+    let data = {
+      value: Number(transaction.total),
+      label: transaction.date.slice(0, 2),
+    };
+    barchartData.push(data);
+  });
+
+  return barchartData;
+};
+
+export const formatpieChartData = transactions => {
+  piechartData = [];
+
+  transactions.map(transaction => {
+    const index = piechartData.findIndex(
+      obj => obj.text === transaction.category,
+    );
+
+    if (index === -1) {
+      var color = filterCategory(transaction.category)[0].color;
+      piechartData.push({
+        text: transaction.category,
+        value: transaction.amount,
+        count: 1,
+        color: color,
+      });
+    } else {
+      piechartData[index].value =
+        piechartData[index].value + transaction.amount;
+      piechartData[index].count = piechartData[index].count + 1;
+    }
+  });
+
+  return piechartData;
+};
+
+export const filterCategory = name => {
+  return categories.filter(category => category.name === name);
 };
